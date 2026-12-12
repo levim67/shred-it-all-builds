@@ -1,6 +1,13 @@
 // O42: phones heard nothing. iOS mutes Web Audio while the ring/silent switch is on, and every
 // browser keeps a new AudioContext suspended until a tap. This runs before the engine starts.
 (function () {
+  // O45: phones render at 3x pixel density; the engine sizes its canvas from devicePixelRatio,
+  // so cap it at 2 (2.25x fewer pixels on a 3x iPhone, the UI still renders above its 720 px base)
+  var realDpr = window.devicePixelRatio || 1;
+  if (realDpr > 2) {
+    try { Object.defineProperty(window, "devicePixelRatio", { get: function () { return 2; }, configurable: true }); } catch (e) {}
+  }
+  window.__realDpr = realDpr;
   var A = window.AudioContext || window.webkitAudioContext;
   window.__actx = [];
   if (A) {
