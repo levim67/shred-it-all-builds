@@ -1,0 +1,4 @@
+{
+  "v": 1,
+  "_help": "Remote config for SHRED IT ALL!! Add only the keys you want to change (rs_ads, boss_ads, spin_ads, time_skips, time_skip_step, deal_gems, boost_secs, event, events_off, min_build); see docs/REMOTE_CONFIG.md in the game repo. Missing keys use the build values."
+}
